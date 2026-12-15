@@ -7,6 +7,7 @@ export type Entry = {
   publicationDate: string;
   imageUrl?: string;
   imageRights: string;
+  /** Akapity streszczenia oddziela pusta linia. */
   summaryPl: string;
 };
 
