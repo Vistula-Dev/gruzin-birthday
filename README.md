@@ -1,4 +1,4 @@
-﻿# Gruzin Birthday
+# Gruzin Birthday
 
 Minimalna polskojęzyczna aplikacja Astro generująca statyczny kalendarz wpisów.
 
@@ -11,13 +11,20 @@ npm install
 npm run dev
 ```
 
-Build statyczny i jego lokalny podgląd:
+Walidacja katalogu oraz build statyczny i lokalny podgląd:
 
 ```bash
+npm run validate
 npm run build
 npm run preview
 ```
 
 ## Dane
 
-Wpisy znajdują się w `src/data/entries.ts`. `entriesByDay` mapuje klucz `MM-DD` na tablicę wpisów, więc brak klucza oznacza brak wpisu, a jeden dzień może mieć wpisy z wielu lat. Każdy wpis zawiera tytuł źródłowy, URL źródła, datę publikacji, prawa do obrazu i polskie streszczenie; `imageUrl` jest opcjonalny. W `summaryPl` akapity oddziela pusta linia (`\n\n`); krótkie streszczenie może zawierać jeden akapit. Dla dostępnego obrazu `imageRights` powinno określać jego źródło lub prawa użycia.
+Katalog znajduje się w `src/data/entries.json`, a model w `src/data/entries.ts`. `entriesByDay` mapuje klucz `MM-DD` na niepustą tablicę wpisów. Klucz wynika z daty zdarzenia, nie daty publikacji; jeden dzień może zawierać wpisy z różnych lat. Brak klucza oznacza dzień bez wpisu.
+
+Każdy wpis wymaga pól `eventDate` i `publicationDate` w formacie `YYYY-MM-DD`, `originalTitle`, `sourceUrl`, `summaryPl` oraz `imageRights`. Tytuł musi zachować sens oryginalnego nagłówka, a streszczenie powinno ograniczać dane osobowe i przypisywać niepotwierdzone twierdzenia źródłu. `imageUrl` jest opcjonalny; `imageRights` opisuje źródło i podstawę użycia obrazu albo wyjaśnia jego brak. Akapity `summaryPl` oddziela pusta linia (`\n\n`).
+
+Przed dodaniem każdego wpisu trzeba ręcznie sprawdzić bezpośredni, bezpłatny artykuł w polskojęzycznym źródle, jego nagłówek, datę publikacji i dokładną datę zdarzenia oraz zgodność streszczenia. Nie używamy mediów społecznościowych ani treści za paywallem. Jeśli daty zdarzenia lub podstawy użycia obrazu nie można potwierdzić, odpowiednio pomijamy wpis lub obraz.
+
+`npm run validate` sprawdza strukturę, daty, klucze, URL-e, rekordy demonstracyjne i obecne minimum 5 wpisów. Pierwotnym celem pozostaje 50 wpisów; katalog należy stopniowo uzupełniać. Walidacja nie sprawdza dostępności artykułów, paywalla, faktów ani praw do obrazów; wymagana jest osobna kontrola redakcyjna.
