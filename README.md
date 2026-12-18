@@ -30,3 +30,11 @@ Przed dodaniem każdego wpisu trzeba ręcznie sprawdzić bezpośredni, bezpłatn
 Opcjonalne `imageInSource: true` oznacza, że ilustrację można zobaczyć pod adresem `sourceUrl`; samo oznaczenie nie daje prawa do osadzenia obrazu na stronie. `imageRights` opisuje sytuację dla danego wpisu.
 
 `npm run validate` sprawdza strukturę, daty, klucze, URL-e, rekordy demonstracyjne i obecne minimum 5 wpisów. Pierwotnym celem pozostaje 50 wpisów; katalog należy stopniowo uzupełniać. Walidacja nie sprawdza dostępności artykułów, paywalla, faktów ani praw do obrazów; wymagana jest osobna kontrola redakcyjna.
+
+## Przygotowanie GitHub Pages
+
+Build jest przeznaczony pod `https://vistula-dev.github.io/gruzin-birthday/`. Workflow `.github/workflows/pages.yml` uruchamia się wyłącznie ręcznie, waliduje katalog i buduje artefakt, a następnie przekazuje go do wdrożenia w środowisku `github-pages`.
+
+Przed pierwszym uruchomieniem administrator musi w ustawieniach repozytorium wybrać GitHub Actions jako źródło Pages oraz skonfigurować istniejące środowisko `github-pages`: włączyć wymaganych recenzentów (required reviewers), wyznaczyć osoby uprawnione do redakcyjnej akceptacji katalogu i ograniczyć dozwolone gałęzie zgodnie z polityką repozytorium. Należy sprawdzić, czy dana konfiguracja GitHub obsługuje wymaganych recenzentów. Sam plik workflow nie wymusza tej ochrony: bez niej ręczne uruchomienie może od razu opublikować stronę. Nie uruchamiać wdrożenia przed skonfigurowaniem i sprawdzeniem tej blokady. Recenzent zatwierdza konkretny katalog i wersję artefaktu przed zwolnieniem zadania wdrożenia.
+
+Jeśli wpis zawiera `imageUrl`, wymagany jest także opis `imageAlt`. Brak obrazu należy uzasadnić w `imageRights`.

@@ -34,6 +34,7 @@ else for (const [key, entries] of Object.entries(catalog)) {
       urls.add(entry.sourceUrl);
     }
     if (entry.imageUrl !== undefined && !validUrl(entry.imageUrl)) errors.push(`${label}: niepoprawny URL obrazu.`);
+    if (entry.imageUrl && (typeof entry.imageAlt !== 'string' || !entry.imageAlt.trim())) errors.push(`${label}: obraz wymaga tekstu alternatywnego imageAlt.`);
     if (entry.imageInSource !== undefined && typeof entry.imageInSource !== 'boolean') errors.push(`${label}: imageInSource musi być wartością logiczną.`);
     if ([entry.originalTitle, entry.summaryPl].some((value) => typeof value === 'string' && /demonstracyjn|przykładowy wpis/i.test(value))) errors.push(`${label}: rekord demonstracyjny.`);
   }

@@ -7,7 +7,7 @@ const availableDays = Object.keys(entriesByDay).filter((key) => entriesByDay[key
 const days = Array.from({ length: 31 }, (_, i) => i + 1);
 const cell = 'relative flex min-h-14 items-center justify-center border-b border-r border-border font-display text-base sm:min-h-20 sm:text-lg';
 const available = 'bg-accent-soft font-bold text-accent no-underline transition-colors hover:bg-accent hover:text-accent-foreground';
-const empty = 'text-muted opacity-60';
+const empty = 'text-muted';
 ---
 <Layout title="Kalendarz">
   <main class="mx-auto w-full max-w-3xl py-12 sm:py-20">
@@ -39,7 +39,7 @@ const empty = 'text-muted opacity-60';
     const base = calendar?.dataset.base || '/';
     const cellClasses = 'relative flex min-h-14 items-center justify-center border-b border-r border-border font-display text-base sm:min-h-20 sm:text-lg';
     const availableClasses = 'bg-accent-soft font-bold text-accent no-underline transition-colors hover:bg-accent hover:text-accent-foreground';
-    const emptyClasses = 'text-muted opacity-60';
+    const emptyClasses = 'text-muted';
     let month = 0;
     function render() {
       if (!grid || !heading) return;
