@@ -1,65 +1,65 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Button from '../components/Button.astro';
+import Card from '../components/Card.astro';
 import { dayKey, entriesByDay } from '../data/entries';
-const days = Array.from({ length: 31 }, (_, i) => i + 1);
 const availableDays = Object.keys(entriesByDay).filter((key) => entriesByDay[key].length > 0);
+const days = Array.from({ length: 31 }, (_, i) => i + 1);
+const cell = 'relative flex min-h-14 items-center justify-center border-b border-r border-border font-display text-base sm:min-h-20 sm:text-lg';
+const available = 'bg-accent-soft font-bold text-accent no-underline transition-colors hover:bg-accent hover:text-accent-foreground';
+const empty = 'text-muted opacity-60';
 ---
 <Layout title="Kalendarz">
-  <main>
-    <div class="intro"><p class="eyebrow">Każdy dzień ma swoją historię</p><h1>Kalendarz <em>wydarzeń.</em></h1><p>Wybierz dzień i poznaj jego historię.</p></div>
-    <section class="calendar" aria-label="Kalendarz wydarzeń" data-days={JSON.stringify(availableDays)} data-base={import.meta.env.BASE_URL}>
-      <div class="calendar-heading"><div><p class="calendar-kicker">WYBIERZ MIESIĄC</p><h2 id="month-name" aria-live="polite">Styczeń</h2></div><div class="arrows"><button type="button" id="previous" aria-label="Poprzedni miesiąc">←</button><button type="button" id="next" aria-label="Następny miesiąc">→</button></div></div>
-      <div class="weekdays" aria-hidden="true"><span>Pon</span><span>Wt</span><span>Śr</span><span>Czw</span><span>Pt</span><span>Sob</span><span>Nd</span></div>
-      <div class="days" id="days">
-        {days.map((day) => { const key = dayKey(1, day); return availableDays.includes(key) ? <a class="day available" href={`${import.meta.env.BASE_URL}dni/${key}`} aria-label={`${day} stycznia — zobacz wpisy`}><span>{String(day).padStart(2, '0')}</span><span class="day-mark" aria-hidden="true">↗</span></a> : <div class="day empty" aria-label={`${day} stycznia — brak wpisu`}><span>{String(day).padStart(2, '0')}</span></div>; })}
-      </div>
-      <div class="calendar-bottom"><span><i></i> Dzień z wpisem</span><span>Wybierz wyróżniony dzień <b>↗</b></span></div>
+  <main class="mx-auto w-full max-w-3xl py-12 sm:py-20">
+    <div class="mb-9 text-center sm:mb-12">
+      <h1 class="font-display text-4xl font-bold tracking-tight sm:text-6xl">Kalendarz wydarzeń</h1>
+      <p class="mt-4 text-sm text-muted sm:text-base">Wybierz dzień z wpisem.</p>
+    </div>
+    <section aria-label="Kalendarz wydarzeń" data-calendar data-days={JSON.stringify(availableDays)} data-base={import.meta.env.BASE_URL}>
+      <Card class="calendar-card p-4 sm:p-8">
+        <div class="mb-6 flex items-end justify-between gap-4">
+          <div><p class="mb-1 text-xs font-bold uppercase tracking-widest text-muted">Wybierz miesiąc</p><h2 id="month-name" class="font-display text-3xl font-bold" aria-live="polite">Styczeń</h2></div>
+          <div class="flex gap-2"><Button id="previous" label="Poprzedni miesiąc" class="w-11 text-xl"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5m7-7-7 7 7 7" /></svg></Button><Button id="next" label="Następny miesiąc" class="w-11 text-xl"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7" /></svg></Button></div>
+        </div>
+        <div class="calendar-weekdays grid grid-cols-7 border-b border-border pb-3 text-center text-xs font-bold uppercase text-foreground" aria-hidden="true"><span>Pon</span><span>Wt</span><span>Śr</span><span>Czw</span><span>Pt</span><span>Sob</span><span>Nd</span></div>
+        <div class="calendar-grid grid grid-cols-7" id="days">
+          {days.map((day) => { const key = dayKey(1, day); return availableDays.includes(key) ? <a class:list={[cell, available]} href={`${import.meta.env.BASE_URL}dni/${key}`} aria-label={`${day} stycznia - zobacz wpisy`}><span>{String(day).padStart(2, '0')}</span></a> : <div class:list={[cell, empty]} aria-label={`${day} stycznia - brak wpisu`}>{String(day).padStart(2, '0')}</div>; })}
+        </div>
+      </Card>
     </section>
-    <p class="calendar-note">Układ dni tygodnia według roku 2024.</p>
+    <p class="mt-3 text-right text-xs text-muted">Układ dni tygodnia według roku 2024.</p>
   </main>
   <script>
-    const calendar = document.querySelector<HTMLElement>('.calendar');
+    const calendar = document.querySelector<HTMLElement>('[data-calendar]');
     const grid = document.querySelector<HTMLElement>('#days');
     const heading = document.querySelector<HTMLElement>('#month-name');
     const months = ['Styczeń', 'Luty', 'Marzec', 'Kwiecień', 'Maj', 'Czerwiec', 'Lipiec', 'Sierpień', 'Wrzesień', 'Październik', 'Listopad', 'Grudzień'];
     const genitive = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
-    const available = new Set<string>(JSON.parse(calendar?.dataset.days || '[]'));
+    const availableDays = new Set<string>(JSON.parse(calendar?.dataset.days || '[]'));
     const base = calendar?.dataset.base || '/';
+    const cellClasses = 'relative flex min-h-14 items-center justify-center border-b border-r border-border font-display text-base sm:min-h-20 sm:text-lg';
+    const availableClasses = 'bg-accent-soft font-bold text-accent no-underline transition-colors hover:bg-accent hover:text-accent-foreground';
+    const emptyClasses = 'text-muted opacity-60';
     let month = 0;
     function render() {
       if (!grid || !heading) return;
       heading.textContent = months[month];
       grid.replaceChildren();
       const offset = (new Date(2024, month, 1).getDay() + 6) % 7;
-      for (let i = 0; i < offset; i++) { const blank = document.createElement('div'); blank.className = 'blank'; blank.setAttribute('aria-hidden', 'true'); grid.append(blank); }
+      for (let i = 0; i < offset; i++) { const blank = document.createElement('div'); blank.className = 'min-h-14 border-b border-r border-border sm:min-h-20'; blank.setAttribute('aria-hidden', 'true'); grid.append(blank); }
       const count = new Date(2024, month + 1, 0).getDate();
       for (let day = 1; day <= count; day++) {
         const key = `${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-        const hasEntry = available.has(key);
-        const cell = document.createElement(hasEntry ? 'a' : 'div');
-        cell.className = `day ${hasEntry ? 'available' : 'empty'}`;
-        cell.setAttribute('aria-label', `${day} ${genitive[month]} — ${hasEntry ? 'zobacz wpisy' : 'brak wpisu'}`);
-        if (cell instanceof HTMLAnchorElement) cell.href = `${base}dni/${key}`;
-        const number = document.createElement('span'); number.textContent = String(day).padStart(2, '0'); cell.append(number);
-        if (hasEntry) { const mark = document.createElement('span'); mark.className = 'day-mark'; mark.setAttribute('aria-hidden', 'true'); mark.textContent = '↗'; cell.append(mark); }
-        grid.append(cell);
+        const hasEntry = availableDays.has(key);
+        const item = document.createElement(hasEntry ? 'a' : 'div');
+        item.className = `${cellClasses} ${hasEntry ? availableClasses : emptyClasses}`;
+        item.setAttribute('aria-label', `${day} ${genitive[month]} - ${hasEntry ? 'zobacz wpisy' : 'brak wpisu'}`);
+        if (item instanceof HTMLAnchorElement) item.href = `${base}dni/${key}`;
+        const number = document.createElement('span'); number.textContent = String(day).padStart(2, '0'); item.append(number);
+        grid.append(item);
       }
     }
     document.querySelector('#previous')?.addEventListener('click', () => { month = (month + 11) % 12; render(); });
     document.querySelector('#next')?.addEventListener('click', () => { month = (month + 1) % 12; render(); });
   </script>
 </Layout>
-<style>
-  main { width: min(880px, calc(100% - 3rem)); margin: 0 auto; padding: 4.5rem 0 4rem; }
-  .intro { text-align: center; margin-bottom: 3.2rem; } .eyebrow, .calendar-kicker { color: var(--accent); font-size: .67rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
-  h1 { font: 700 clamp(2.6rem, 6vw, 4.8rem)/1.04 Georgia, serif; letter-spacing: -.055em; margin: .8rem 0 1rem; } h1 em { font-weight: 400; } .intro > p:last-child { color: var(--muted); font-size: .95rem; }
-  .calendar { background: var(--surface); border: 1px solid var(--line); border-radius: .55rem; padding: 2rem; }
-  .calendar-heading { display: flex; justify-content: space-between; align-items: end; padding-bottom: 1.7rem; } .calendar-kicker { margin: 0 0 .45rem; color: var(--muted); } h2 { margin: 0; font: 700 2rem Georgia, serif; }
-  .arrows { display: flex; gap: .5rem; } .arrows button { width: 2.6rem; height: 2.6rem; border: 1px solid var(--line); border-radius: 50%; background: transparent; font-size: 1.25rem; } .arrows button:hover { border-color: var(--accent); color: var(--accent); }
-  .weekdays, .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); } .weekdays { border-bottom: 1px solid var(--line); color: var(--muted); font-size: .68rem; font-weight: 700; text-transform: uppercase; text-align: center; padding-bottom: .85rem; }
-  :global(.day), :global(.blank) { min-width: 0; min-height: 82px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); } :global(.day:nth-child(7n)), :global(.blank:nth-child(7n)) { border-right: 0; }
-  :global(.day) { position: relative; display: flex; justify-content: center; align-items: center; font-family: Georgia, serif; font-size: 1.1rem; text-decoration: none; } :global(.empty) { color: var(--muted); opacity: .58; } :global(.available) { color: var(--accent); font-weight: bold; background: color-mix(in srgb, var(--accent) 8%, var(--surface)); } :global(.available:hover) { background: var(--accent); color: var(--surface); } :global(.day-mark) { position: absolute; top: .55rem; right: .65rem; font: .8rem system-ui; }
-  .calendar-bottom { padding-top: 1.5rem; display: flex; justify-content: space-between; gap: 1rem; color: var(--muted); font-size: .72rem; } .calendar-bottom i { display: inline-block; width: .5rem; height: .5rem; border-radius: 50%; background: var(--accent); margin-right: .35rem; } .calendar-bottom b { color: var(--accent); }
-  .calendar-note { text-align: right; color: var(--muted); font-size: .7rem; }
-  @media (max-width: 550px) { main { width: calc(100% - 2rem); padding: 3rem 0; } .intro { margin-bottom: 2rem; } .calendar { padding: 1.1rem; } :global(.day), :global(.blank) { min-height: 55px; } :global(.day-mark) { top: .2rem; right: .3rem; } .calendar-bottom span:last-child { display: none; } }
-</style>

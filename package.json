@@ -10,6 +10,8 @@
     "validate": "node scripts/validate-catalog.mjs"
   },
   "dependencies": {
-    "astro": "^5.15.0"
+    "astro": "^5.15.0",
+    "tailwindcss": "4.2.4",
+    "@tailwindcss/vite": "4.2.4"
   }
 }

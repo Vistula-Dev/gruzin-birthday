@@ -1,0 +1,20 @@
+@import "tailwindcss";
+@theme inline {
+  --color-background: var(--background); --color-surface: var(--surface);
+  --color-foreground: var(--foreground); --color-muted: var(--muted);
+  --color-border: var(--border); --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft); --color-accent-foreground: var(--accent-foreground);
+  --font-display: 'Trebuchet MS', Verdana, sans-serif;
+}
+:root { color-scheme: light; --background: #f0e9fa; --surface: #fffdf7; --foreground: #302c4a; --muted: #665c70; --border: #cbb8c6; --accent: #933c68; --accent-soft: #ffd9e7; --accent-foreground: #fff; --mint: #c6eee2; --shadow: #e7bfd0; }
+:root[data-theme="dark"] { color-scheme: dark; --background: #242137; --surface: #343047; --foreground: #fff3f4; --muted: #d3c4d2; --border: #74677c; --accent: #ffb2d1; --accent-soft: #633d59; --accent-foreground: #302033; --mint: #355d59; --shadow: #171525; }
+.theme-icon-sun { display: none; }
+:root[data-theme="dark"] .theme-icon-sun { display: block; }
+:root[data-theme="dark"] .theme-icon-moon { display: none; }
+.calendar-card { box-shadow: 7px 7px 0 var(--shadow); }
+.calendar-weekdays { background: var(--mint); border-radius: 0.75rem 0.75rem 0 0; padding-top: 0.8rem; }
+.calendar-grid { overflow: hidden; border-left: 1px solid var(--border); border-radius: 0 0 0.75rem 0.75rem; }
+.calendar-grid > *:nth-child(7n) { border-right: 1px solid var(--border); }
+.calendar-grid a { box-shadow: inset 0 -4px 0 var(--shadow); }
+.calendar-grid a:hover { box-shadow: inset 0 -4px 0 var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }

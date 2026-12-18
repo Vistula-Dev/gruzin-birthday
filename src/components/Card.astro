@@ -1,0 +1,5 @@
+---
+interface Props { class?: string }
+const { class: className = '' } = Astro.props;
+---
+<div class:list={['rounded-2xl border-2 border-border bg-surface text-foreground', className]}><slot /></div>

@@ -1,4 +1,6 @@
 ---
+import '../styles/global.css';
+import Button from '../components/Button.astro';
 interface Props { title: string }
 const { title } = Astro.props;
 ---
@@ -7,55 +9,45 @@ const { title } = Astro.props;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} — Gruzin Birthday</title>
+    <title>{title} - Gruzin Birthday</title>
     <script is:inline>
-      try {
-        if (localStorage.getItem('motyw') === 'ciemny') document.documentElement.dataset.theme = 'dark';
-      } catch {}
+      (() => {
+        let saved = null;
+        try { saved = localStorage.getItem('motyw'); } catch {}
+        const dark = saved === 'ciemny' || (saved !== 'jasny' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      })();
     </script>
   </head>
-  <body>
-    <div class="page">
-      <header class="site-header">
-        <a class="brand" href={import.meta.env.BASE_URL}>Gruzin <span>Birthday</span><span class="brand-dot">.</span></a>
-        <button class="theme-toggle" type="button" aria-label="Włącz ciemny motyw" aria-pressed="false"><span aria-hidden="true">◐</span><span class="theme-label">Ciemny motyw</span></button>
+  <body class="min-h-screen bg-background text-foreground antialiased">
+    <div class="mx-auto flex min-h-screen max-w-5xl flex-col px-4 sm:px-8">
+      <header class="flex items-center justify-between gap-4 border-b border-border py-5 sm:py-7">
+        <a class="font-display text-xl font-bold tracking-tight text-foreground no-underline sm:text-2xl" href={import.meta.env.BASE_URL}>Gruzin Birthday</a>
+        <Button id="theme-toggle" label="Włącz ciemny motyw" pressed="false">
+          <svg class="theme-icon-moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" /></svg>
+          <svg class="theme-icon-sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" /></svg>
+          <span id="theme-label">Ciemny motyw</span>
+        </Button>
       </header>
       <slot />
-      <footer><span>Kredyty</span><span>Regulamin</span><span>Kontakt</span><span>© {new Date().getFullYear()} Gruzin Birthday</span></footer>
+      <footer class="mt-auto border-t border-border py-7 text-center text-xs text-muted">&copy; {new Date().getFullYear()} Vistula Dev. Udostępnione materiały należą do ich autorów.</footer>
     </div>
     <script>
-      const button = document.querySelector<HTMLButtonElement>('.theme-toggle');
-      const label = button?.querySelector('.theme-label');
-      function updateThemeButton() {
+      const button = document.querySelector<HTMLButtonElement>('#theme-toggle');
+      const label = document.querySelector('#theme-label');
+      function update() {
         const dark = document.documentElement.dataset.theme === 'dark';
         button?.setAttribute('aria-pressed', String(dark));
         button?.setAttribute('aria-label', dark ? 'Włącz jasny motyw' : 'Włącz ciemny motyw');
         if (label) label.textContent = dark ? 'Jasny motyw' : 'Ciemny motyw';
       }
-      updateThemeButton();
+      update();
       button?.addEventListener('click', () => {
         const dark = document.documentElement.dataset.theme !== 'dark';
         document.documentElement.dataset.theme = dark ? 'dark' : 'light';
         try { localStorage.setItem('motyw', dark ? 'ciemny' : 'jasny'); } catch {}
-        updateThemeButton();
+        update();
       });
     </script>
   </body>
 </html>
-<style is:global>
-  :root { color-scheme: light; --bg: #f7f5ef; --surface: #fffefa; --text: #262820; --muted: #777b70; --line: #dedfd5; --accent: #c44832; --soft: #ecece5; }
-  :root[data-theme='dark'] { color-scheme: dark; --bg: #1d211e; --surface: #282d28; --text: #f2f1e8; --muted: #a7ada2; --line: #444c43; --accent: #f18d77; --soft: #323832; }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, sans-serif; }
-  .page { min-height: 100vh; display: flex; flex-direction: column; }
-  .site-header { width: min(1120px, calc(100% - 3rem)); margin: 0 auto; padding: 1.7rem 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--line); }
-  .brand { color: var(--text); text-decoration: none; font-family: Georgia, serif; font-weight: bold; font-size: 1.4rem; letter-spacing: -.05em; }
-  .brand span:first-child { font-style: italic; } .brand-dot { color: var(--accent); }
-  button { font: inherit; color: inherit; cursor: pointer; }
-  .theme-toggle { background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: .6rem .9rem; font-size: .75rem; font-weight: 700; }
-  .theme-toggle span:first-child { font-size: 1rem; margin-right: .4rem; }
-  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-  footer { width: min(1120px, calc(100% - 3rem)); margin: auto auto 0; padding: 1.6rem 0 2rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 1rem 1.8rem; color: var(--muted); font-size: .75rem; }
-  footer span:last-child { margin-left: auto; }
-  @media (max-width: 500px) { .site-header, footer { width: calc(100% - 2rem); } footer span:last-child { width: 100%; margin-left: 0; } }
-</style>
