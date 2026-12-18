@@ -18,3 +18,4 @@
 .calendar-grid a { box-shadow: inset 0 -4px 0 var(--shadow); }
 .calendar-grid a:hover { box-shadow: inset 0 -4px 0 var(--accent); }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.calendar-grid a:focus-visible { outline-offset: -4px; }

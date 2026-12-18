@@ -7,6 +7,7 @@ export type Entry = {
   sourceUrl: string;
   publicationDate: string;
   imageUrl?: string;
+  imageAlt?: string;
   /** Czy materiał źródłowy zawiera ilustrację dostępną pod sourceUrl. */
   imageInSource?: boolean;
   imageRights: string;
