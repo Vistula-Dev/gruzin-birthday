@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import Card from '../../components/Card.astro';
 import { entriesByDay } from '../../data/entries';
 export function getStaticPaths() {
   return Object.entries(entriesByDay).filter(([, entries]) => entries.length > 0).map(([day, entries]) => ({ params: { day }, props: { entries } }));
@@ -11,25 +12,15 @@ const [month, date] = (day ?? '').split('-').map(Number);
 const title = `${date} ${months[month - 1]}`;
 ---
 <Layout title={title}>
-  <main>
-    <a class="back" href={import.meta.env.BASE_URL}>← Wróć do kalendarza</a>
-    <p class="eyebrow">Historie z tego dnia</p><h1>{title}<span>.</span></h1>
-    {entries.map((entry) => <article>
-      <p class="year">{entry.eventDate.slice(0, 4)}</p>
-      <h2>{entry.originalTitle}</h2>
-      <p class="date">Data zdarzenia: <time datetime={entry.eventDate}>{entry.eventDate}</time></p>
-      <p class="date">Data publikacji: <time datetime={entry.publicationDate}>{entry.publicationDate}</time></p>
-      {entry.summaryPl.split(/\r?\n\s*\r?\n/).map((paragraph) => paragraph.trim()).filter(Boolean).map((paragraph) => <p>{paragraph}</p>)}
-      {entry.imageUrl ? <figure>
-        <img src={entry.imageUrl} alt="" loading="lazy" />
-        <figcaption class="rights">Źródło lub prawa do obrazu: {entry.imageRights}</figcaption>
-      </figure> : <p class="rights">{entry.imageRights}</p>}
-      <a class="source" href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">{entry.imageInSource ? 'Przejdź do źródła i zobacz ilustrację ↗' : 'Przejdź do źródła ↗'}</a>
-    </article>)}
+  <main class="mx-auto w-full max-w-2xl py-12 sm:py-16">
+    <a class="inline-flex items-center gap-2 text-sm font-medium text-muted no-underline hover:text-accent" href={import.meta.env.BASE_URL}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7-7-7 7 7 7" /></svg>Wróć do kalendarza</a>
+    <h1 class="mb-8 mt-12 font-display text-5xl font-bold tracking-tight sm:text-6xl">{title}</h1>
+    {entries.map((entry) => <article class="mb-4"><Card class="p-5 sm:p-8">
+      <p class="text-xs font-bold tracking-widest text-accent">{entry.eventDate.slice(0, 4)}</p>
+      <h2 class="mt-3 font-display text-2xl font-bold leading-tight sm:text-3xl">{entry.originalTitle}</h2>
+      {entry.imageUrl ? <figure class="my-6"><img class="h-auto max-w-full" src={entry.imageUrl} alt="" loading="lazy" /></figure> : <p class="my-6 text-sm text-muted">Brak ilustracji</p>}
+      <div class="my-6 space-y-4 leading-relaxed">{entry.summaryPl.split(/\r?\n\s*\r?\n/).map((paragraph) => paragraph.trim()).filter(Boolean).map((paragraph) => <p>{paragraph}</p>)}</div>
+      <a class="inline-flex items-center gap-1 font-semibold text-accent underline underline-offset-4" href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">Źródło <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7M21 3l-9 9" /><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" /></svg></a>
+    </Card></article>)}
   </main>
 </Layout>
-<style>
-  main { width: min(720px, calc(100% - 3rem)); margin: 0 auto; padding: 4rem 0 5rem; } .back { color: var(--muted); font-size: .85rem; text-decoration: none; } .back:hover { color: var(--accent); }
-  .eyebrow { color: var(--accent); margin: 3rem 0 .8rem; font-size: .7rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; } h1 { font: 700 clamp(3rem, 8vw, 5rem) Georgia, serif; letter-spacing: -.05em; margin: 0 0 2rem; } h1 span { color: var(--accent); }
-  article { background: var(--surface); border: 1px solid var(--line); border-radius: .55rem; padding: clamp(1.3rem, 4vw, 2.2rem); margin-bottom: 1rem; line-height: 1.7; } .year { color: var(--accent); font-size: .75rem; font-weight: 800; letter-spacing: .1em; } h2 { font: 700 clamp(1.5rem, 4vw, 2rem)/1.2 Georgia, serif; } .date, .rights { color: var(--muted); font-size: .82rem; } figure { margin: 1rem 0; } img { display: block; max-width: 100%; height: auto; } .source { color: var(--accent); font-weight: 700; }
-</style>
