@@ -7,6 +7,8 @@ export type Entry = {
   sourceUrl: string;
   publicationDate: string;
   imageUrl?: string;
+  /** Czy materiał źródłowy zawiera ilustrację dostępną pod sourceUrl. */
+  imageInSource?: boolean;
   imageRights: string;
   /** Akapity streszczenia oddziela pusta linia. */
   summaryPl: string;

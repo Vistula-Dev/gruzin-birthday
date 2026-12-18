@@ -27,4 +27,6 @@ Każdy wpis wymaga pól `eventDate` i `publicationDate` w formacie `YYYY-MM-DD`,
 
 Przed dodaniem każdego wpisu trzeba ręcznie sprawdzić bezpośredni, bezpłatny artykuł w polskojęzycznym źródle, jego nagłówek, datę publikacji i dokładną datę zdarzenia oraz zgodność streszczenia. Nie używamy mediów społecznościowych ani treści za paywallem. Jeśli daty zdarzenia lub podstawy użycia obrazu nie można potwierdzić, odpowiednio pomijamy wpis lub obraz.
 
+Opcjonalne `imageInSource: true` oznacza, że ilustrację można zobaczyć pod adresem `sourceUrl`; samo oznaczenie nie daje prawa do osadzenia obrazu na stronie. `imageRights` opisuje sytuację dla danego wpisu.
+
 `npm run validate` sprawdza strukturę, daty, klucze, URL-e, rekordy demonstracyjne i obecne minimum 5 wpisów. Pierwotnym celem pozostaje 50 wpisów; katalog należy stopniowo uzupełniać. Walidacja nie sprawdza dostępności artykułów, paywalla, faktów ani praw do obrazów; wymagana jest osobna kontrola redakcyjna.

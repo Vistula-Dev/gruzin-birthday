@@ -24,7 +24,7 @@ const title = `${date} ${months[month - 1]}`;
         <img src={entry.imageUrl} alt="" loading="lazy" />
         <figcaption class="rights">Źródło lub prawa do obrazu: {entry.imageRights}</figcaption>
       </figure> : <p class="rights">{entry.imageRights}</p>}
-      <a class="source" href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">Przejdź do źródła ↗</a>
+      <a class="source" href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">{entry.imageInSource ? 'Przejdź do źródła i zobacz ilustrację ↗' : 'Przejdź do źródła ↗'}</a>
     </article>)}
   </main>
 </Layout>
