@@ -23,6 +23,9 @@ else for (const [key, entries] of Object.entries(catalog)) {
     const label = `${key}[${index}]`;
     if (!entry || typeof entry !== 'object' || Array.isArray(entry)) { errors.push(`${label}: niepoprawny wpis.`); continue; }
     for (const field of required) if (typeof entry[field] !== 'string' || !entry[field].trim()) errors.push(`${label}: brak pola ${field}.`);
+    for (const field of ['originalTitle', 'summaryPl', 'imageRights']) {
+      if (typeof entry[field] === 'string' && /\p{L}\?+\p{L}/u.test(entry[field])) errors.push(`${label}: możliwy błąd kodowania w polu ${field}.`);
+    }
     for (const field of ['eventDate', 'publicationDate']) if (!validDate(entry[field])) errors.push(`${label}: niepoprawna data ${field}.`);
     if (validDate(entry.eventDate) && entry.eventDate.slice(5) !== key) errors.push(`${label}: data zdarzenia nie odpowiada kluczowi.`);
     if (validDate(entry.eventDate) && validDate(entry.publicationDate) && entry.eventDate > entry.publicationDate) errors.push(`${label}: zdarzenie po publikacji.`);

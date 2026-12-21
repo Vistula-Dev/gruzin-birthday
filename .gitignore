@@ -2,3 +2,12 @@ node_modules
 .astro
 dist
 .pnpm-store
+.venv/
+.npm-cache/
+scripts/__pycache__/
+scraper-candidates*.json
+scraper-failures*.jsonl
+.scraper-police-run/
+scraper-urls*.txt
+scraper-date-diagnostic.txt
+scraper-date-diagnostic.py
