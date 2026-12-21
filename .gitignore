@@ -11,3 +11,4 @@ scraper-failures*.jsonl
 scraper-urls*.txt
 scraper-date-diagnostic.txt
 scraper-date-diagnostic.py
+/.image-alt-downloads/
